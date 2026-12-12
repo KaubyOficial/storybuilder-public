@@ -1,0 +1,298 @@
+/* ============================================================
+   Theme bridge — legacy aliases + scoped overrides
+
+   The base tokens live in tokens.css. Light is the default via :root.
+   Sépia is applied via [data-theme="sepia"] on <html>.
+
+   This file:
+   1. Aliases pre-Epic-9 vars (--color-bg, --color-text, --color-editor-bg…)
+      onto the design system tokens, so legacy code keeps working.
+   2. Patches Tailwind utility classes (bg-white, border-neutral-200) that
+      were used pre-Epic-9 to land bright white surfaces on a sepia
+      background. We keep the scope tight (`.sb-write-root`,
+      `.sb-settings-root`, `.sb-script-root`) so modals/drawers retain
+      high-contrast surfaces.
+   ============================================================ */
+
+:root,
+:root[data-theme='light'] {
+  --color-bg: var(--color-surface);
+  --color-bg-soft: var(--color-paper);
+  --color-text: var(--color-ink);
+  --color-editor-bg: var(--color-surface);
+  --color-editor-text: var(--color-ink);
+}
+
+:root[data-theme='sepia'] {
+  --color-bg: var(--color-paper);
+  --color-bg-soft: var(--color-paper);
+  --color-text: var(--color-ink);
+  --color-editor-bg: var(--color-paper);
+  --color-editor-text: var(--color-ink);
+}
+
+body,
+.sb-shell,
+.sb-shell main,
+.sb-side-panel,
+.sb-editor {
+  transition:
+    background-color var(--duration-slow) var(--ease-in-out),
+    color var(--duration-slow) var(--ease-in-out);
+}
+
+[data-theme='sepia'] body {
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+[data-theme='sepia'] .sb-shell main {
+  background: var(--color-bg);
+}
+
+[data-theme='sepia'] .sb-side-panel {
+  background: var(--color-bg-soft);
+  color: var(--color-text);
+}
+
+[data-theme='sepia'] .sb-editor {
+  background: var(--color-editor-bg);
+  color: var(--color-editor-text);
+}
+
+[data-theme='sepia'] .sb-write-root .bg-white,
+[data-theme='sepia'] .sb-settings-root .bg-white {
+  background-color: var(--color-bg-soft);
+  color: var(--color-editor-text);
+}
+[data-theme='sepia'] .sb-write-root .border-neutral-200,
+[data-theme='sepia'] .sb-settings-root .border-neutral-200 {
+  border-color: #ddd0b3;
+}
+[data-theme='sepia'] .sb-write-root .divide-neutral-200 > * + *,
+[data-theme='sepia'] .sb-settings-root .divide-neutral-200 > * + * {
+  border-color: #ddd0b3;
+}
+
+/* Plan v2 Story 11 (revisado): no modo foco a largura do editor é controlada
+   pelo grid do WriteLayout — asides viram placeholders invisíveis e a coluna
+   central mantém exatamente o mesmo `minmax(0,1fr)`. Por isso NÃO setamos
+   max-width/margin aqui — qualquer constraint extra reproduz o bug do texto
+   apertado à esquerda. */
+
+/* Filter / review dim ------------------------------------------------ */
+.sb-editor-wrap.sb-filter-active .sb-editor,
+.sb-editor-wrap.sb-review-active .sb-editor {
+  color: rgba(0, 0, 0, 0.22);
+  transition: color 160ms ease;
+}
+[data-theme='sepia'] .sb-editor-wrap.sb-filter-active .sb-editor,
+[data-theme='sepia'] .sb-editor-wrap.sb-review-active .sb-editor {
+  color: rgba(60, 47, 30, 0.28);
+}
+.sb-editor-wrap.sb-filter-active .sb-editor .sb-annotation:not(.sb-annotation-dim),
+.sb-editor-wrap.sb-review-active .sb-editor .sb-annotation {
+  color: var(--color-editor-text, #1a1a1a);
+}
+
+/* Script converter --------------------------------------------------- */
+.sb-script-preview {
+  font-family: 'Courier New', Courier, ui-monospace, monospace;
+  font-size: 12pt;
+  line-height: 1.35;
+  color: var(--color-ink);
+}
+[data-theme='sepia'] .sb-script-root .sb-script-preview {
+  color: var(--color-editor-text);
+}
+.sb-script-preview .sb-script-section {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 1.25rem 0 0.5rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-ink-muted);
+}
+[data-theme='sepia'] .sb-script-root .sb-script-preview .sb-script-section {
+  color: var(--color-editor-text);
+  border-bottom-color: #ddd0b3;
+}
+.sb-script-preview .sb-script-scene {
+  font-weight: 700;
+  text-transform: uppercase;
+  margin: 0.75rem 0 0.5rem;
+}
+.sb-script-preview .sb-script-action {
+  margin: 0.25rem 0;
+}
+.sb-script-preview .sb-script-character {
+  margin: 0.75rem 0 0;
+  padding-left: 22%;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.sb-script-preview .sb-script-dialogue {
+  margin: 0 0 0.25rem;
+  padding-left: 14%;
+  padding-right: 14%;
+}
+
+.sb-script-textarea {
+  background: transparent;
+  color: inherit;
+}
+[data-theme='sepia'] .sb-script-root .sb-script-textarea {
+  background: var(--color-bg-soft);
+  color: var(--color-editor-text);
+}
+
+.sb-prose-preview .sb-prose-title {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 0.5rem 0 0.4rem;
+  color: var(--color-ink-muted);
+}
+.sb-prose-preview p {
+  margin: 0.3rem 0;
+}
+.sb-prose-preview .sb-prose-empty {
+  color: var(--color-ink-faint);
+  font-style: italic;
+}
+
+@keyframes sb-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.6);
+  }
+  100% {
+    box-shadow: 0 0 0 12px rgba(245, 158, 11, 0);
+  }
+}
+.sb-pulse {
+  animation: sb-pulse 600ms ease-out;
+}
+
+@keyframes sb-pulse-block {
+  0% {
+    background-color: rgba(245, 158, 11, 0.25);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+.sb-pulse-block {
+  animation: sb-pulse-block 1200ms ease-out;
+  border-radius: 4px;
+}
+
+/* Scene badge in left gutter (Epic 8) -------------------------------- */
+.tiptap [data-block-id] {
+  position: relative;
+}
+.tiptap .sb-scene-badge {
+  position: absolute;
+  left: -1.5rem;
+  top: 0.25em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 9999px;
+  background: rgba(168, 137, 90, 0.12);
+  color: var(--color-accent-ink);
+  font-size: 0.7rem;
+  line-height: 1;
+  cursor: pointer;
+  user-select: none;
+  border: 1px solid rgba(168, 137, 90, 0.35);
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+.tiptap .sb-scene-badge:hover {
+  background: var(--color-accent-subtle);
+  transform: scale(1.05);
+}
+[data-theme='sepia'] .tiptap .sb-scene-badge {
+  background: rgba(140, 111, 63, 0.15);
+  color: var(--color-accent-ink);
+  border-color: rgba(140, 111, 63, 0.4);
+}
+
+/* Scene region — subtle block-spanning highlight from start to end ---- */
+/* Painted one node decoration per block in the scene's range. The negative
+   margin + matching padding bleed the tint into the gutter without nudging the
+   prose, and the left accent bar threads the blocks together visually. */
+.tiptap .sb-scene-region {
+  background-color: rgba(168, 137, 90, 0.06);
+  border-left: 2px solid rgba(168, 137, 90, 0.28);
+  margin-left: -0.65rem;
+  padding-left: calc(0.65rem - 2px);
+}
+.tiptap .sb-scene-region-start {
+  border-top-left-radius: 4px;
+  border-top-right-radius: 4px;
+}
+.tiptap .sb-scene-region-end {
+  border-bottom-left-radius: 4px;
+  border-bottom-right-radius: 4px;
+}
+[data-theme='sepia'] .tiptap .sb-scene-region {
+  background-color: rgba(140, 111, 63, 0.08);
+  border-left-color: rgba(140, 111, 63, 0.34);
+}
+
+/* Arc/Loop chip badges in right gutter (Plan v2 Story 9) ------------- */
+.tiptap .sb-arcloop-badge {
+  position: absolute;
+  right: -0.25rem;
+  top: 0.25em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 9999px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-ink-muted);
+  font-size: 0.7rem;
+  line-height: 1.1;
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+  max-width: 12rem;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+.tiptap .sb-arcloop-badge:hover {
+  background: var(--color-surface-sunken);
+  transform: translateX(-2px);
+}
+.tiptap .sb-arcloop-badge__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (max-width: 1100px) {
+  .tiptap .sb-arcloop-badge {
+    /* Stack below the line on tighter widths so chips don't overlap text. */
+    position: static;
+    margin-left: 0.5rem;
+  }
+}
+
+/* Reduced motion — global hard guard for AC 9.4 ---------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

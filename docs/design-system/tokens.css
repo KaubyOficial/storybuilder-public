@@ -1,0 +1,286 @@
+/* ============================================================
+   StoryBuilder — Design Tokens (CSS Variables)
+   v1.0.0
+
+   Uso:
+     import './styles/tokens.css' em src/main.tsx
+
+   Tema:
+     <html data-theme="light">  (default)
+     <html data-theme="sepia">  (modo leitura/escrita prolongada)
+
+   Estrutura:
+     :root              → light theme + tokens universais (font, spacing, radius, motion, z-index)
+     [data-theme="sepia"] → overrides de cor para sépia
+   ============================================================ */
+
+:root,
+:root[data-theme='light'] {
+  /* ── Color: neutrals (warm) ── */
+  --color-paper: #fafaf7;
+  --color-surface: #ffffff;
+  --color-surface-raised: #ffffff;
+  --color-surface-sunken: #f3f1ec;
+  --color-border: #e8e4dc;
+  --color-border-strong: #d1cbbe;
+  --color-divider: #efebe2;
+
+  /* ── Color: ink (text) ── */
+  --color-ink: #1a1714;
+  --color-ink-muted: #4a4339;
+  --color-ink-subtle: #7a7165;
+  --color-ink-faint: #a89f92;
+  --color-ink-inverse: #fafaf7;
+
+  /* ── Color: accent (champagne bronze) ── */
+  --color-accent: #a8895a;
+  --color-accent-hover: #947748;
+  --color-accent-pressed: #7e6539;
+  --color-accent-subtle: #f5efe2;
+  --color-accent-ink: #5c4828;
+
+  /* ── Color: semantic ── */
+  --color-success: #5c7a52;
+  --color-success-subtle: #eef2ea;
+  --color-warning: #a8862a;
+  --color-warning-subtle: #f7f1dd;
+  --color-danger: #a04c3a;
+  --color-danger-subtle: #f4e4df;
+  --color-info: #4a6b82;
+  --color-info-subtle: #e6ecf1;
+
+  /* ── Color: focus & selection ── */
+  --color-focus-ring: var(--color-accent);
+  --color-selection: rgba(168, 137, 90, 0.2);
+
+  /* ── Color: character palette (12 curated) ── */
+  --color-character-01: #b85450; /* Vermelho terracota */
+  --color-character-02: #c97a3a; /* Laranja queimado */
+  --color-character-03: #a8862a; /* Mostarda */
+  --color-character-04: #6b8e3e; /* Verde oliva */
+  --color-character-05: #4a8060; /* Verde sálvia profundo */
+  --color-character-06: #3a8086; /* Teal */
+  --color-character-07: #4a6b82; /* Azul ardósia */
+  --color-character-08: #6b5b95; /* Roxo poeirento */
+  --color-character-09: #8c5a93; /* Magenta acinzentado */
+  --color-character-10: #b05b7a; /* Rosa terroso */
+  --color-character-11: #7a6450; /* Marrom warm */
+  --color-character-12: #5c5c5c; /* Grafite */
+
+  /* ── Color: annotation seed tags ── */
+  --color-tag-grammar: #b85450;
+  --color-tag-fact: #4a6b82;
+  --color-tag-tone: #a8862a;
+  --color-tag-cut: #7a7165;
+
+  /* ── Typography: families ── */
+  --font-serif: 'Source Serif 4', 'Source Serif Pro', Charter, Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', 'Cascadia Code', Consolas, monospace;
+
+  /* ── Typography: scale (ratio 1.250) ── */
+  --font-size-2xs: 0.625rem; /* 10 */
+  --font-size-xs: 0.75rem; /* 12 */
+  --font-size-sm: 0.875rem; /* 14 */
+  --font-size-base: 1rem; /* 16 */
+  --font-size-lg: 1.125rem; /* 18 */
+  --font-size-xl: 1.25rem; /* 20 */
+  --font-size-2xl: 1.5rem; /* 24 */
+  --font-size-3xl: 1.875rem; /* 30 */
+  --font-size-4xl: 2.25rem; /* 36 */
+  --font-size-5xl: 3rem; /* 48 */
+  --font-size-6xl: 3.75rem; /* 60 */
+
+  /* ── Typography: weights ── */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* ── Typography: line-height ── */
+  --leading-tight: 1.15;
+  --leading-snug: 1.3;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.6;
+  --leading-loose: 1.8;
+
+  /* ── Typography: tracking ── */
+  --tracking-tight: -0.02em;
+  --tracking-snug: -0.01em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.02em;
+  --tracking-wider: 0.06em;
+
+  /* ── Spacing (4px scale) ── */
+  --space-0: 0;
+  --space-px: 1px;
+  --space-0_5: 0.125rem; /* 2 */
+  --space-1: 0.25rem; /* 4 */
+  --space-1_5: 0.375rem; /* 6 */
+  --space-2: 0.5rem; /* 8 */
+  --space-3: 0.75rem; /* 12 */
+  --space-4: 1rem; /* 16 */
+  --space-5: 1.25rem; /* 20 */
+  --space-6: 1.5rem; /* 24 */
+  --space-8: 2rem; /* 32 */
+  --space-10: 2.5rem; /* 40 */
+  --space-12: 3rem; /* 48 */
+  --space-16: 4rem; /* 64 */
+  --space-20: 5rem; /* 80 */
+  --space-24: 6rem; /* 96 */
+
+  /* ── Radii ── */
+  --radius-none: 0;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+  --radius-full: 9999px;
+
+  /* ── Border widths ── */
+  --border-width-0: 0;
+  --border-width-hairline: 1px;
+  --border-width-2: 2px;
+
+  /* ── Shadows / elevation ── */
+  --shadow-none: none;
+  --shadow-xs: 0 1px 2px 0 rgba(58, 47, 30, 0.04);
+  --shadow-sm: 0 1px 3px 0 rgba(58, 47, 30, 0.06), 0 1px 2px -1px rgba(58, 47, 30, 0.04);
+  --shadow-md: 0 4px 8px -2px rgba(58, 47, 30, 0.08), 0 2px 4px -2px rgba(58, 47, 30, 0.04);
+  --shadow-lg: 0 12px 20px -4px rgba(58, 47, 30, 0.1), 0 4px 8px -4px rgba(58, 47, 30, 0.06);
+  --shadow-xl: 0 20px 32px -8px rgba(58, 47, 30, 0.12), 0 8px 16px -8px rgba(58, 47, 30, 0.08);
+  --shadow-2xl: 0 32px 48px -12px rgba(58, 47, 30, 0.16);
+  --shadow-focus: 0 0 0 3px rgba(168, 137, 90, 0.3);
+  --shadow-inner: inset 0 2px 4px 0 rgba(58, 47, 30, 0.04);
+
+  /* ── Z-index ── */
+  --z-base: 0;
+  --z-raised: 10;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-overlay: 1000;
+  --z-modal: 1010;
+  --z-popover: 1020;
+  --z-toast: 1100;
+  --z-tooltip: 1200;
+
+  /* ── Motion: durations ── */
+  --duration-instant: 50ms;
+  --duration-fast: 120ms;
+  --duration-base: 180ms;
+  --duration-slow: 240ms;
+  --duration-slower: 320ms;
+  --duration-pulse: 500ms;
+
+  /* ── Motion: easings ── */
+  --ease-linear: linear;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ── Touch targets ── */
+  --target-sm: 32px;
+  --target-md: 40px;
+  --target-lg: 48px;
+  --target-xl: 56px;
+}
+
+/* ============================================================
+   Sepia theme — overrides apenas as cores
+   ============================================================ */
+:root[data-theme='sepia'] {
+  --color-paper: #f4ecd8;
+  --color-surface: #f0e6cb;
+  --color-surface-raised: #f0e6cb;
+  --color-surface-sunken: #e6d9b8;
+  --color-border: #d9c99e;
+  --color-border-strong: #c0ac7a;
+  --color-divider: #e0d2aa;
+
+  --color-ink: #3c2f1e;
+  --color-ink-muted: #5e4d33;
+  --color-ink-subtle: #7e6a4b;
+  --color-ink-faint: #a08c6a;
+  --color-ink-inverse: #f4ecd8;
+
+  --color-accent: #8c6f3f;
+  --color-accent-hover: #7b5f31;
+  --color-accent-pressed: #6a5025;
+  --color-accent-subtle: #ebdfc0;
+  --color-accent-ink: #4d3a1e;
+
+  --color-success: #4a6440;
+  --color-success-subtle: #e3ead4;
+  --color-warning: #8e6f1f;
+  --color-warning-subtle: #eddfb3;
+  --color-danger: #8b3e2e;
+  --color-danger-subtle: #ecd2cb;
+  --color-info: #3d5a6e;
+  --color-info-subtle: #d8dfe5;
+
+  --color-focus-ring: var(--color-accent);
+  --color-selection: rgba(140, 111, 63, 0.22);
+
+  --color-character-01: #a04d49;
+  --color-character-02: #b36e33;
+  --color-character-03: #8e6f1f;
+  --color-character-04: #5c7a35;
+  --color-character-05: #3f6e53;
+  --color-character-06: #327075;
+  --color-character-07: #3d5a6e;
+  --color-character-08: #5c4f80;
+  --color-character-09: #794d7f;
+  --color-character-10: #984e68;
+  --color-character-11: #695544;
+  --color-character-12: #504538;
+
+  --color-tag-grammar: #a04d49;
+  --color-tag-fact: #3d5a6e;
+  --color-tag-tone: #8e6f1f;
+  --color-tag-cut: #6a5544;
+
+  --shadow-focus: 0 0 0 3px rgba(140, 111, 63, 0.32);
+}
+
+/* ============================================================
+   Global base styles powered by tokens
+   ============================================================ */
+html {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: var(--leading-normal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  transition:
+    background-color var(--duration-slow) var(--ease-in-out),
+    color var(--duration-slow) var(--ease-in-out);
+}
+
+::selection {
+  background-color: var(--color-selection);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* Reduced motion — global */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
